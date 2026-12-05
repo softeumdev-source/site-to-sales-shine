@@ -2,6 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     { "source": "/sobre", "destination": "/", "permanent": true },
+    { "source": "/suporte", "destination": "/", "permanent": true },
+    { "source": "/support", "destination": "/", "permanent": true },
     { "source": "/funcionalidades", "destination": "/", "permanent": true },
     { "source": "/politica-de-cookies", "destination": "/", "permanent": true },
     { "source": "/termos-e-condicoes", "destination": "/", "permanent": true }

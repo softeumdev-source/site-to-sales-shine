@@ -12,7 +12,6 @@ const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy.tsx"));
 const Terms = lazy(() => import("./pages/Terms.tsx"));
 const TermosECondicoes = lazy(() => import("./pages/TermosECondicoes.tsx"));
 const PoliticaDeCookies = lazy(() => import("./pages/PoliticaDeCookies.tsx"));
-const Suporte = lazy(() => import("./pages/Suporte.tsx"));
 
 const App = () => (
     <MotionConfig reducedMotion="user">
@@ -23,8 +22,8 @@ const App = () => (
         <Suspense fallback={<div className="min-h-screen bg-background" />}>
         <Routes>
           <Route path="/" element={<Index />} />
-          <Route path="/suporte" element={<Suporte />} />
-          <Route path="/support" element={<Navigate to="/suporte" replace />} />
+          <Route path="/suporte" element={<Navigate to="/" replace />} />
+          <Route path="/support" element={<Navigate to="/" replace />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/sobre" element={<Navigate to="/" replace />} />
