@@ -1,5 +1,5 @@
-import { useRef, useState } from "react";
-import { useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { useInView, useReducedMotion } from "framer-motion";
 import { Check, Mail, MessageCircle } from "lucide-react";
 import gmail from "@/assets/brands/gmail.svg";
 import outlook from "@/assets/brands/outlook.svg";
@@ -12,19 +12,36 @@ import { MAIL_H, MAIL_W, MailWindow } from "./EmailFlow";
 import { PhoneChat } from "./AiSeller";
 
 /**
- * Seções separadas para e-mail e WhatsApp. A demonstração fica fixa na tela e
- * avança conforme a rolagem: o e-mail chega, abre, é lido e lançado; a conversa
- * do WhatsApp vai aparecendo mensagem por mensagem.
+ * Seções separadas para e-mail e WhatsApp. A demonstração roda sozinha, como uma
+ * simulação real: quando a seção aparece na tela, o e-mail chega, abre, é lido e
+ * lançado; a conversa do WhatsApp vai aparecendo mensagem por mensagem. Ao
+ * terminar, segura o resultado por alguns segundos e recomeça.
  */
 
-/** Progresso 0 → 1 conforme a rolagem passa pela área alta da seção (a demonstração fica fixa na tela). */
-function useScrollProgress() {
+/** Progresso 0 → 1 ao longo do tempo, tocando só enquanto a seção está visível. */
+function useAutoPlay(duration: number, hold = 3000) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const inView = useInView(ref, { amount: 0.35 });
   const [p, setP] = useState(reduce ? 0.95 : 0);
-  useMotionValueEvent(scrollYProgress, "change", (v) => !reduce && setP(Math.min(1, v * 1.05)));
-  return { ref, p, reduce };
+  const elapsed = useRef(0);
+
+  useEffect(() => {
+    if (reduce || !inView) return;
+    let raf = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      elapsed.current = (elapsed.current + now - last) % (duration + hold);
+      last = now;
+      const next = Math.min(1, elapsed.current / duration);
+      setP((prev) => (Math.abs(prev - next) >= 0.004 || next === 1 || next < prev ? next : prev));
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [reduce, inView, duration, hold]);
+
+  return { ref, p };
 }
 
 const Bullets = ({ items, color }: { items: string[]; color: string }) => (
@@ -92,13 +109,13 @@ const StepCaption = ({ steps, active, color }: { steps: string[]; active: number
 );
 
 export const EmailShowcase = () => {
-  const { ref, p, reduce } = useScrollProgress();
+  const { ref, p } = useAutoPlay(15000);
   const { ref: fitRef, scale } = useFitScale(MAIL_W);
   const compact = scale < 0.72;
   const dw = compact ? 540 : MAIL_W;
   // cabe na largura e também na altura da tela (celular deitado, notebook baixo)
   const vh = useViewportHeight();
-  const reserved = compact ? 150 : 120; // menu + legenda da etapa + respiro
+  const reserved = compact ? 150 : 140; // legenda da etapa + respiro
   const s = Math.max(0.3, Math.min(1, (scale * MAIL_W) / dw, (vh - reserved) / MAIL_H));
   const active = emailStepAt.reduce((acc, at, i) => (p >= at ? i : acc), 0);
 
@@ -109,8 +126,8 @@ export const EmailShowcase = () => {
         <EmailText />
       </div>
 
-      <div ref={ref} className={cn("relative", !reduce && "h-[230vh] lg:h-[300vh]")}>
-        <div className={cn("flex items-center", reduce ? "py-16" : "sticky top-0 h-[100svh] pt-16")}>
+      <div ref={ref} className="relative">
+        <div className="flex items-center py-16 lg:py-24">
           <div className="container grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
             <div className="hidden lg:block">
               <EmailText />
@@ -190,7 +207,7 @@ const WaText = ({ active }: { active: number }) => (
 );
 
 export const WhatsAppShowcase = () => {
-  const { ref, p, reduce } = useScrollProgress();
+  const { ref, p } = useAutoPlay(20000);
   const active = p < 0.16 ? 0 : p < 0.3 ? 1 : p < 0.66 ? 2 : 3;
 
   return (
@@ -202,8 +219,8 @@ export const WhatsAppShowcase = () => {
         <WaText active={active} />
       </div>
 
-      <div ref={ref} className={cn("relative", !reduce && "h-[250vh] lg:h-[320vh]")}>
-        <div className={cn("flex items-center", reduce ? "py-16" : "sticky top-0 h-[100svh] pt-16")}>
+      <div ref={ref} className="relative">
+        <div className="flex items-center py-16 lg:py-24">
           <div className="container relative grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
             {/* celular com a conversa */}
             <div className="flex justify-center [perspective:1400px]">
