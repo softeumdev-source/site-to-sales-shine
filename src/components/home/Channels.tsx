@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useInView, useReducedMotion } from "framer-motion";
+import { useInView, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
 import { Check, Mail, MessageCircle } from "lucide-react";
 import gmail from "@/assets/brands/gmail.svg";
 import outlook from "@/assets/brands/outlook.svg";
@@ -12,11 +12,20 @@ import { MAIL_H, MAIL_W, MailWindow } from "./EmailFlow";
 import { PhoneChat } from "./AiSeller";
 
 /**
- * Seções separadas para e-mail e WhatsApp. A demonstração roda sozinha, como uma
- * simulação real: quando a seção aparece na tela, o e-mail chega, abre, é lido e
- * lançado; a conversa do WhatsApp vai aparecendo mensagem por mensagem. Ao
- * terminar, segura o resultado por alguns segundos e recomeça.
+ * Seções separadas para e-mail e WhatsApp. A demonstração do e-mail roda sozinha,
+ * como uma simulação real (chega, abre, é lida e lançada, segura e recomeça). A
+ * conversa do WhatsApp fica fixa na tela e avança conforme a rolagem.
  */
+
+/** Progresso 0 → 1 conforme a rolagem passa pela área alta da seção (a demonstração fica fixa na tela). */
+function useScrollProgress() {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const [p, setP] = useState(reduce ? 0.95 : 0);
+  useMotionValueEvent(scrollYProgress, "change", (v) => !reduce && setP(Math.min(1, v * 1.05)));
+  return { ref, p, reduce };
+}
 
 /** Progresso 0 → 1 ao longo do tempo, tocando só enquanto a seção está visível. */
 function useAutoPlay(duration: number, hold = 3000) {
@@ -207,7 +216,7 @@ const WaText = ({ active }: { active: number }) => (
 );
 
 export const WhatsAppShowcase = () => {
-  const { ref, p } = useAutoPlay(20000);
+  const { ref, p, reduce } = useScrollProgress();
   const active = p < 0.16 ? 0 : p < 0.3 ? 1 : p < 0.66 ? 2 : 3;
 
   return (
@@ -219,8 +228,8 @@ export const WhatsAppShowcase = () => {
         <WaText active={active} />
       </div>
 
-      <div ref={ref} className="relative">
-        <div className="flex items-center py-16 lg:py-24">
+      <div ref={ref} className={cn("relative", !reduce && "h-[250vh] lg:h-[320vh]")}>
+        <div className={cn("flex items-center", reduce ? "py-16" : "sticky top-0 h-[100svh] pt-16")}>
           <div className="container relative grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
             {/* celular com a conversa */}
             <div className="flex justify-center [perspective:1400px]">
