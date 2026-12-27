@@ -1,0 +1,34 @@
+---
+// Uma página para cada solução e cada módulo. O conteúdo vem de src/data/produtos.ts
+import Base from "@/layouts/Base.astro"; import Duvidas from "@/components/Duvidas.astro"; import Final from "@/components/Final.astro"; import Cartoes from "@/components/Cartoes.astro"; import Exemplo from "@/components/Exemplo.astro"; import Telas from "@/components/Telas.astro"; import Explorar from "@/components/Explorar.astro"; import { GLOSS } from "@/data/detalhes"; import { F, areas } from "@/data/areas"; import Areas from "@/components/Areas.astro"; import Rotina from "@/components/Rotina.astro";
+import { SITE } from "@/data/seo.mjs"; import { PRODUTOS } from "@/data/produtos"; import { icone, est, N, M, FAMILIAS, WA } from "@/data/site";
+export const getStaticPaths = () => PRODUTOS.map(p => ({ params: { rota: p.u.replace(/^\/|\/$/g, "") }, props: { p } }));
+const { p } = Astro.props as any;
+const ck = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.800 8.200 2.200 2.200 4.200-4.600" fill="none" stroke="#fff" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ehMod = !!M[p.k], fam = ehMod ? FAMILIAS.find(f => f[1].includes(p.k))![0] : p.pai ? p.pai.n : "Solução";
+const base = PRODUTOS.find(x => x.k === "sgi")!.funcoes.slice(0, 6);
+const seta = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>', esc = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500 20 6v6c0 5-3.500 8-8 9.500C7.500 20 4 17 4 12V6z"/><path d="m8.500 12 2.500 2.500 4.500-5"/></svg>', cx = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m8 12.500 2.800 2.800L16 9.500"/></svg>';
+const mig = [["Início", "/"], ["Produtos", "/produtos/"], ...(p.pai ? [[p.pai.n, p.pai.u]] : []), [p.n, p.u]];
+const ld = [{ "@type": "SoftwareApplication", name: ehMod ? "Softeum SGI: " + p.n : p.n, applicationCategory: "BusinessApplication", operatingSystem: "Web", url: SITE + p.u, image: SITE + p.hero.src, description: p.lead, publisher: { "@id": SITE + "/#organizacao" } }, { "@type": "BreadcrumbList", itemListElement: mig.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + u })) }, { "@type": "FAQPage", mainEntity: p.faq.map(([q, r]: string[]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: r } })) }];
+const varios = p.grupos?.length > 1;
+---
+<Base titulo={p.n + (p.pai ? " | " + p.pai.n : " | Softeum")} desc={p.lead} ld={ld}>
+  <section class="x-topo" style={est(p.k)}><div class="larg"><nav class="x-mig" aria-label="Você está em"><a href="/">Início</a><a href="/produtos/">Produtos</a>{p.pai && <a href={p.pai.u}>{p.pai.n}</a>}<span aria-current="page">{p.n}</span></nav>
+    <div class="x-dois"><div><p class="x-cat"><i class="ic" set:html={icone(p.k)} /><span>{fam}</span></p><h1>{p.n}</h1><p class="x-ben">{p.h1}</p><p class="x-ld">{p.lead}</p><div class="x-bt"><a href="#demo" class="b x-br">Agendar demonstração<Fragment set:html={seta} /></a><a href="#faz" class="b x-vz">Ver o que faz</a></div></div>
+      <img src={p.hero.src} width={p.hero.w} height={p.hero.h} alt={"Tela de " + p.n + ", com dados fictícios"} fetchpriority="high" /></div></div></section>
+  {p.dor && <section class="larg dor"><img src={"/img/fotos/" + p.foto + ".webp"} width="1100" height="733" alt="" loading="lazy" /><div><p class="olho">O problema</p><h2>{p.dor[0]}</h2><p>{p.dor[1]}</p></div></section>}
+  {p.grupos && <section class="x-brilho" id="modulos" style={est(p.k)}><div class="larg"><div class="cab"><h2>{varios ? "Conheça os 14 módulos" : p.grupos[0][0]}</h2><p>{varios ? "Cada um é vendido separadamente e tem a sua própria página." : "Comece pelo canal em que mais chega pedido."}</p></div><Explorar itens={p.grupos.flatMap((g: any) => g[1])} id="gr" /></div></section>}
+  <section class="x-faz" id="faz" style={est(p.k)}><div class="larg"><div class="cab"><h2>{p.k === "sgi" ? "O que todo módulo já traz" : "O que o " + (p.pai ? "módulo" : p.n) + " faz"}</h2>{ehMod && <p>{p.t}</p>}</div><Areas itens={areas(p)} /></div></section>
+  {F[p.k].auto.length > 0 && <Rotina k={p.k} />}
+  {p.hist && <section class="larg dupla exemplo" id="pratica" style={est(p.k)}><div><p class="olho">{p.pai || p.k === "flow" ? "Na prática" : "Como funciona"}</p><h2>{p.hist[0]}</h2><ol>{p.hist[1].map(([t, d]: string[]) => <li><div><b>{t}</b><p>{d}</p></div></li>)}</ol></div>{p.cena ? <Exemplo k={p.cena} /> : <img class="fotop" src={"/img/fotos/" + p.foto + ".webp"} width="1100" height="734" alt="" loading="lazy" />}</section>}
+  {p.pai && !ehMod && <section class:list={[p.hist ? "cinza" : ""]} id="telas" style={est(p.k)}><div class="larg"><div class="cab"><h2>{p.telasT ?? "Por dentro do " + p.n}</h2><p>Telas reais do sistema, com dados fictícios.</p></div><Telas itens={p.telas} nome={p.n} /></div></section>}
+  {p.liga && <section class="x-brilho" style={est(p.k)}><div class="larg"><div class="cab"><h2>{ehMod ? "Trabalha junto com estes módulos" : p.ligaT ?? "Combina bem com"}</h2></div><Explorar itens={p.liga} id="lg" />
+    {ehMod && <><div class="cab x-c2"><h2>O que já vem junto</h2><p>Todo módulo da suíte inclui esta base, mesmo contratado sozinho.</p></div><div class="x-ben6">{base.map(([t, d]: string[]) => <article><h3>{t}</h3><p>{d}</p></article>)}</div></>}</div></section>}
+  {p.normasT && <section class="larg faixa"><h2>{p.normasT}</h2><a href="/normas/" class="b roxa">Ver as normas</a></section>}
+  {p.provas && <section class="larg"><div class="cab"><h2>Normas que o módulo ajuda a atender</h2><p>Cada registro fica ligado ao requisito que ele comprova.</p></div><ul class:list={["x-nor", "n" + p.provas.length]} style={est(p.k)}>{p.provas.map(([n, c, t]: string[]) => <li><a href={"/normas/#" + n}><Fragment set:html={esc} /><span><b>{N[n].n}</b>{c && <small>{n === "lgpd" ? "" : "Requisito "}{c}</small>}<span>{t}</span></span></a></li>)}</ul></section>}
+  {p.cel && <section class="x-esc" style={est(p.k)}><div class="larg"><div><p class="olho">No celular</p><h2>{p.cel[0]}</h2><p>{p.cel[1]}</p><div class="x-bt"><a href="#demo" class="b x-br">Agendar demonstração<Fragment set:html={seta} /></a><a href={WA} target="_blank" rel="noopener" class="b x-vz">Chamar no WhatsApp</a></div></div><img src={"/img/cena/cel-" + p.k + ".webp"} width="537" height="1173" alt={"Celular com a tela de " + p.n} loading="lazy" /></div></section>}
+  <section class="x-gl" style={est(p.k)}><div class="larg"><div class="cab"><h2>Glossário</h2></div><dl>{GLOSS[p.k].map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl></div>
+    <div class="larg x-faq" id="duvidas"><div class="cab"><h2>Perguntas frequentes</h2></div><Duvidas itens={p.faq} /></div></section>
+  <Final interesse={p.int} titulo={p.fim} />
+  <script>import "@/scripts/abas";</script>
+</Base>

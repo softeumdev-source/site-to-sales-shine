@@ -1,0 +1,40 @@
+---
+// Vendedor de IA: uma pessoa faz o pedido pelo WhatsApp e o pedido se monta ao lado. Dados fictícios.
+// [quem, texto, hora, o que muda no pedido]. Sem JavaScript, tudo aparece pronto.
+const msgs = [
+  ["eu", "Oi, boa noite! Queria fazer um pedido", "21:14", ""],
+  ["ia", "Boa noite, Marina! Pode mandar os itens por aqui.", "21:14", "c"],
+  ["eu", "10 rolos de cabo 2,5 mm e 6 caixas de disjuntor 20 A", "21:15", ""],
+  ["ia", "Achei: cabo 2,5 mm a R$ 173,40 o rolo e disjuntor 20 A a R$ 78,90 a caixa. Mais algum item?", "21:15", "i"],
+  ["eu", "Só isso", "21:16", ""],
+  ["ia", "Ficou assim: 10 rolos de cabo e 6 caixas de disjuntor. Total de R$ 2.207,40. Posso confirmar?", "21:16", "t"],
+  ["eu", "Pode sim 👍", "21:17", ""],
+  ["ia", "Pedido 31244 confirmado. Obrigado!", "21:17", "f"],
+];
+---
+<div class="zap"><div class="zap-q">
+  <div class="zap-fone"><p class="zap-topo"><i aria-hidden="true">S</i><span><b>Sua empresa</b><small data-st>Assistente automático</small></span></p>
+    <div class="zap-conv">{msgs.map(([q, t, h, p]) => <p class={"zb " + q} data-p={p}><span class="so-leitor">{q === "eu" ? "Cliente: " : "Assistente: "}</span><Fragment set:html={t.replaceAll("R$ ", "R$$&nbsp;")} /><small>{h}{q === "eu" && <svg viewBox="0 0 18 11" aria-hidden="true"><path d="m1 6 3.500 3.500L11 2M8 8.500l1 1L16 2" /></svg>}</small></p>)}</div></div>
+  <div class="zap-ped"><b class="zt">Pedido sendo montado</b>
+    <dl><div data-e="c"><dt>Cliente</dt><dd>Elétrica da Marina</dd></div><div data-e="i"><dt>10 rl Cabo 2,5 mm, 100 m</dt><dd>R$ 1.734,00</dd></div><div data-e="i"><dt>6 cx Disjuntor 20 A</dt><dd>R$ 473,40</dd></div><div data-e="t" class="tot"><dt>Total</dt><dd>R$ 2.207,40</dd></div></dl>
+    <p data-e="f" class="ok">Pedido 31244 lançado</p></div></div>
+  <p class="zap-pe"><span>Exemplo com dados fictícios</span><button type="button">Ver de novo</button></p></div>
+<script>
+  document.querySelectorAll<HTMLElement>(".zap").forEach(z => {
+    const bs = [...z.querySelectorAll<HTMLElement>(".zb")], es = [...z.querySelectorAll<HTMLElement>("[data-e]")], st = z.querySelector<HTMLElement>("[data-st]")!, bt = z.querySelector("button")!, nome = st.textContent!;
+    let vez = 0; const espera = (ms: number) => new Promise(r => setTimeout(r, ms));
+    const toca = async () => {
+      const eu = ++vez; [...bs, ...es].forEach(x => x.classList.add("off")); st.textContent = nome; bt.hidden = true;
+      for (const b of bs) {
+        const ia = b.classList.contains("ia"); if (ia) st.textContent = "digitando...";
+        await espera(ia ? 1300 : 1000); if (eu !== vez) return;
+        st.textContent = nome; b.classList.remove("off"); if (b.dataset.p) es.filter(e => e.dataset.e === b.dataset.p).forEach(e => e.classList.remove("off"));
+      }
+      bt.hidden = false;
+    };
+    bt.addEventListener("click", toca);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { bt.hidden = true; return; }
+    [...bs, ...es].forEach(x => x.classList.add("off")); bt.hidden = true;
+    new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); toca(); } }, { threshold: .25 }).observe(z);
+  });
+</script>

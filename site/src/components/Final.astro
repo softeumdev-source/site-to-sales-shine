@@ -1,0 +1,6 @@
+---
+import Agendar from "./Agendar.astro";
+const { h1 = false, interesse, titulo = "Agende uma demonstração", sub = "É gratuita e sem compromisso. Você conhece o sistema e tira as suas dúvidas." } = Astro.props;
+const passos = [["Você conta o que precisa", "Leva menos de um minuto."], ["A gente combina o horário", "Alguém da equipe responde pelo e-mail ou telefone informado."], ["Você conhece o sistema", "A conversa é online, com as telas que interessam para a sua área."]];
+---
+<section class="final fm" id="demo"><div class="larg"><div class="fm-t">{h1 ? <h1 class="h2">{titulo}</h1> : <h2>{titulo}</h2>}<p>{sub}</p><ol>{passos.map(([a, b]) => <li><div><b>{a}</b>{b}</div></li>)}</ol></div><Agendar interesse={interesse} /></div></section>

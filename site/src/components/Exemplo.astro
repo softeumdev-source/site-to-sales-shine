@@ -1,0 +1,9 @@
+---
+// Painel ao lado do passo a passo: demonstração do módulo, e-mail ou conversa
+import Cena from "./Cena.astro"; import Zap from "./Zap.astro"; import { FP } from "@/data/site";
+const { k } = Astro.props; const chat = FP[k]?.chat;
+---
+{k === "ia" ? <div class="painel"><Zap /></div> : k === "email" ? <div class="painel"><div class="quadro p-email"><div class="msg"><small>De: compras@lojacentral.exemplo</small><b>Pedido da semana</b><p>Bom dia, segue o pedido em anexo. Precisamos para quinta.</p><span class="anexo">pedido_8841.pdf</span></div><div class="msg res"><b>Pedido 8841 conferido</b><p>Cliente encontrado, 11 itens convertidos para os seus códigos e preços iguais aos da tabela.</p><span class="lanc">Enviado ao ERP</span></div></div><p class="fict">Exemplo com dados fictícios</p></div>
+: k === "fiscal" ? <div class="painel"><div class="quadro p-email" style="background:linear-gradient(200deg,#e3f07f,#f3f8d8)"><div class="msg"><small>Nota recebida, item 1</small><b>Resina PET grau garrafa</b><p>Base de R$ 1.231,96 com alíquota de 12%.</p><span class="anexo">ICMS na nota: R$ 199,58</span></div><div class="msg res"><b>O ICMS não bate com a conta</b><p>O valor correto é R$ 147,84. Peça a correção ao fornecedor antes de lançar o crédito.</p><span class="lanc" style="background:#55620a">Diferença de R$ 51,74</span></div></div><p class="fict">Exemplo com dados fictícios</p></div>
+: chat ? <div class="painel"><div class:list={["quadro p-chat", k]}><div class="fone"><p class="topo"><i>S</i><span><b>Sua empresa</b><small>{chat[0]}</small></span></p>{chat[1].map(([q, t]: string[]) => <p class:list={["bal", q && "eu"]}>{t}</p>)}</div></div><p class="fict">Exemplo com dados fictícios</p></div>
+: <div class="painel"><Cena k={k} /></div>}

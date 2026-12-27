@@ -1,0 +1,12 @@
+---
+// Lista de módulos à esquerda; ao escolher um, o painel mostra o que faz e as telas.
+import Zap from "./Zap.astro"; import { PRODUTOS } from "@/data/produtos"; import { icone, est } from "@/data/site";
+const { itens, id = "ex", nome = "Módulos" } = Astro.props;
+const l = itens.map((x: any) => ({ ...x, p: PRODUTOS.find(p => p.u === x.u)! }));
+// Cada opção mostra só telas suas: o que já apareceu em outra opção não se repete.
+const usadas = new Set(l.flatMap((x: any) => x.p.proprias ?? []).map((t: any) => t.src));
+l.forEach((x: any) => { x.tl = x.p.proprias ?? x.p.telas.filter((t: any) => !usadas.has(t.src)).slice(0, 3); });
+---
+<div class="x-exp" data-abas><div class="x-lista" role="tablist" aria-label={nome}>{l.map((x: any, i: number) => <button type="button" role="tab" id={id + "t" + i} aria-controls={id + "p" + i} aria-selected={i === 0} tabindex={i ? -1 : 0} style={est(x.k)}><i class="ic" set:html={icone(x.k)} /><span>{x.n}</span><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></button>)}</div>
+{l.map((x: any, i: number) => <div class="x-pn" role="tabpanel" id={id + "p" + i} aria-labelledby={id + "t" + i} hidden={i > 0} style={est(x.k)}><div class="x-tt"><i class="ic" set:html={icone(x.k)} /><h3>{x.p.h1}</h3><a href={x.u} class="b">Conhecer<span class="so-leitor"> {x.n}</span></a></div><p>{x.t}</p>
+  {x.p.k === "ia" && <Zap />}<div class={"x-tl n" + x.tl.length} hidden={!x.tl.length}>{x.tl.map((t: any) => <img src={t.src} width={t.w} height={t.h} alt={"Tela " + t.t + " de " + x.n + ", com dados fictícios"} loading="lazy" />)}</div></div>)}</div>

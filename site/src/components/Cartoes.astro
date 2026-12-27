@@ -1,0 +1,5 @@
+---
+import { icone, est } from "@/data/site";
+const { itens } = Astro.props;
+---
+<div class="cards">{itens.map((x: any) => <a href={x.u} style={est(x.k)}><i set:html={icone(x.k)} /><b>{x.n}</b><span>{x.t}</span></a>)}</div>

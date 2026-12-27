@@ -1,0 +1,22 @@
+---
+import Base from "@/layouts/Base.astro"; import Duvidas from "@/components/Duvidas.astro"; import Final from "@/components/Final.astro";
+import { NK, WA } from "@/data/site";
+const planos = [
+  { t: "Gestão", s: "Para organizar a empresa e atender normas", n: "SGI", d: "/ 14 módulos", u: "/sgi/", f: ["Contratação por módulo", NK.length + " normas e leis", "Plano de ação 5W2H", "Celular sem internet", "Trilha de auditoria"], x: "A suíte" },
+  { t: "Pedidos", s: "Para quem recebe pedido por e-mail", n: "Flow", d: "/ 3 módulos", u: "/flow/", f: ["Lê PDF, Excel, Word e texto", "Converte para o seu código", "Confere preço com a tabela", "Separa o que precisa de revisão", "Entrega por API ou arquivo"] },
+  { t: "Notas", s: "Para quem recebe e emite notas", n: "Fiscal", d: "/ NF-e e outras", u: "/fiscal/", f: ["NF-e, CT-e, MDF-e e NFS-e", "Confere a conta do ICMS", "Avisa nota cancelada", "Emite as suas notas", "Guarda XML e PDF por 5 anos"] },
+  { t: "Comercial", s: "Para a equipe de vendas", n: "Vendas", d: "/ CRM", u: "/vendas/", f: ["Funil com valores", "WhatsApp e e-mail juntos", "Agenda e tarefas", "Propostas em PDF", "Contratos prontos"] },
+  { t: "Documentos", s: "Para contratos e termos", n: "Sign", d: "/ assinatura", u: "/assinatura/", f: ["Assina pelo link, sem conta", "Ordem de assinatura", "Lembrete automático", "Certificado no PDF", "Verificação pública"] },
+] as any[];
+const ck = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.800 8.200 2.200 2.200 4.200-4.600" fill="none" stroke="#fff" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+---
+<Base titulo="Contratação | Softeum" desc="Contrate a suíte por módulo ou só a solução que precisa. Valores sob consulta.">
+  <section class="ceu abre int curta"><div class="larg centro"><h1>Contrate só o que precisa</h1><p class="sub">Cada solução funciona sozinha. Conte o que você usa hoje e receba uma proposta.</p></div></section>
+  <section class="cinza" id="contratar"><div class="larg">
+    <div class="planos">{planos.map(p => <article class:list={[p.x && "dest"]}><p class="tg"><span>{p.t}</span>{p.x && <em>{p.x}</em>}</p><p class="pq">{p.s}</p><p class="nm"><strong>{p.n}</strong>{p.d}</p><ul>{p.f.map((t: string) => <li><Fragment set:html={ck} />{t}</li>)}</ul><a href={p.u} class:list={["b", p.x ? "roxa" : "claro"]}>Conhecer o {p.n}</a></article>)}</div>
+    <p class="nota">Valores sob consulta. <a href={WA} target="_blank" rel="noopener">Pedir proposta pelo WhatsApp</a></p></div></section>
+
+  <section class="larg dupla faq" id="duvidas"><div><h2>Perguntas frequentes</h2><div class="fale"><p>Ficou com outra dúvida? Fale com a nossa equipe.</p><a href={WA} target="_blank" rel="noopener" class="b roxa">Chamar no WhatsApp</a></div></div>
+    <Duvidas itens={[["Dá para começar com um módulo só?", "Sim. Ele funciona sozinho, com a base completa. Os outros aparecem no sistema como disponíveis e podem ser ligados depois."], ["O sistema garante a certificação ISO?", "Não. A certificação é dada por um organismo independente. O sistema organiza os registros e mostra o que falta para cada requisito."], ["Preciso instalar alguma coisa?", "Não. Os sistemas funcionam no navegador, no computador e no celular."], ["Preciso parar o que uso hoje?", "Não. Você pode manter o processo atual enquanto a equipe testa o novo."], ["O que acontece quando sai uma norma nova?", "As normas são cadastradas como dados. Uma nova edição entra no sistema e pode ser comparada com a anterior."]]} /></section>
+  <Final titulo="Peça a sua proposta" />
+</Base>

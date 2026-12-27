@@ -1,0 +1,4 @@
+// Abas: clique, setas do teclado e, no celular, a aba escolhida rola para dentro da vista
+document.querySelectorAll("[data-abas]").forEach(r => { const ts = [...r.querySelectorAll<HTMLButtonElement>("[role=tab]")], lista = r.querySelector<HTMLElement>("[role=tablist]")!;
+  const vai = (i: number, foca = false) => { ts.forEach((t, j) => { const on = i === j; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute("aria-controls")!)!.hidden = !on; if (on && foca) t.focus(); }); lista.scrollTo({ left: ts[i].offsetLeft - 20, behavior: "smooth" }); };
+  ts.forEach((t, i) => { t.addEventListener("click", () => vai(i)); t.addEventListener("keydown", e => { const d = ({ ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 } as any)[e.key]; if (d) { e.preventDefault(); vai((i + d + ts.length) % ts.length, true); } }); }); });

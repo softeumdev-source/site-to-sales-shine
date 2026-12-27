@@ -1,0 +1,10 @@
+---
+const { itens, nome } = Astro.props;
+---
+<div class="telas"><div role="tablist" aria-label={"Telas de " + nome}>{itens.map((x: any, i: number) => <button type="button" role="tab" id={"tt" + i} aria-controls={"tp" + i} aria-selected={i === 0} tabindex={i ? -1 : 0}>{x.t}</button>)}</div>
+{itens.map((x: any, i: number) => <div role="tabpanel" id={"tp" + i} aria-labelledby={"tt" + i} hidden={i > 0}><p>{x.d}</p><img src={x.src} width={x.w} height={x.h} alt={"Tela " + x.t + " de " + nome + ", com dados fictícios"} loading="lazy" /></div>)}</div>
+<script>
+  document.querySelectorAll(".telas").forEach(r => { const ts = [...r.querySelectorAll<HTMLButtonElement>("[role=tab]")];
+    const vai = (i: number, foca = false) => ts.forEach((t, j) => { const on = i === j; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute("aria-controls")!)!.hidden = !on; if (on && foca) t.focus(); });
+    ts.forEach((t, i) => { t.addEventListener("click", () => vai(i)); t.addEventListener("keydown", e => { const d = ({ ArrowRight: 1, ArrowLeft: -1 } as any)[e.key]; if (d) { e.preventDefault(); vai((i + d + ts.length) % ts.length, true); } }); }); });
+</script>

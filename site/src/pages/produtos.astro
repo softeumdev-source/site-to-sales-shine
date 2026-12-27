@@ -1,0 +1,9 @@
+---
+import Base from "@/layouts/Base.astro"; import Cartoes from "@/components/Cartoes.astro"; import Final from "@/components/Final.astro";
+import { SOL, FMOD, FAMILIAS, M, urlMod } from "@/data/site";
+---
+<Base titulo="Produtos | Softeum" desc="As cinco soluções da Softeum e os 17 módulos, cada um com a sua página.">
+  <section class="ceu abre int curta"><img class="nv a1" src="/img/ceu/n1.webp" alt="" width="1000" height="460" /><img class="nv a2" src="/img/ceu/n2.webp" alt="" width="1000" height="460" /><div class="larg centro"><h1>Todos os produtos da Softeum</h1><p class="sub">São 5 soluções e 17 módulos. Contrate só o que precisa e acrescente o resto quando fizer sentido.</p></div></section>
+  <section class="larg lista-prod"><div class="fam" id="solucoes"><h2>Soluções</h2><Cartoes itens={[SOL[1], SOL[0], SOL[4], SOL[2], SOL[3]]} /></div>{FAMILIAS.map(([f, ks], i) => <div class="fam" id={"area-" + i}><h2>{f}</h2><p>Softeum SGI</p><Cartoes itens={ks.map(k => ({ k, u: urlMod(k), n: M[k].nome, t: M[k].curto }))} /></div>)}<div class="fam"><h2>Módulos do Flow</h2><Cartoes itens={FMOD} /></div></section>
+  <Final />
+</Base>

@@ -6,7 +6,11 @@ type DemoRequest = {
   empresa?: string;
   telefone?: string;
   email?: string;
-  pedidosMes?: string;
+  /** Solução ou módulo escolhido no formulário. */
+  interesse?: string;
+  mensagem?: string;
+  /** Página do site em que o formulário foi preenchido. */
+  pagina?: string;
 };
 
 type GeoData = {
@@ -88,17 +92,19 @@ const buildHtml = (lead: Required<DemoRequest>, geo: GeoData) => {
       <tr>
         <td style="padding:24px 28px;background:linear-gradient(135deg,#1e3a8a,#0ea5e9);color:#ffffff;">
           <h1 style="margin:0;font-size:20px;font-weight:700;">Novo lead da Softeum</h1>
-          <p style="margin:6px 0 0;font-size:14px;opacity:0.85;">Formulário "Agende uma demo"</p>
+          <p style="margin:6px 0 0;font-size:14px;opacity:0.85;">Formulário "Peça uma demonstração"</p>
         </td>
       </tr>
       <tr>
         <td style="padding:28px;">
           <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="font-size:14px;">
+            ${row("Solução de interesse", `<span style="color:#1e3a8a;font-size:16px;font-weight:700;">${escapeHtml(lead.interesse)}</span>`)}
             ${row("Nome", escapeHtml(lead.nome))}
             ${row("Empresa", escapeHtml(lead.empresa))}
             ${row("Telefone", escapeHtml(lead.telefone))}
             ${row("E-mail", `<a href="mailto:${escapeHtml(lead.email)}" style="color:#0ea5e9;text-decoration:none;">${escapeHtml(lead.email)}</a>`)}
-            ${row("Pedidos / mês", escapeHtml(lead.pedidosMes), true)}
+            ${row("Como funciona hoje", escapeHtml(lead.mensagem))}
+            ${row("Página do site", escapeHtml(lead.pagina), true)}
           </table>
           <p style="margin:24px 0 0;font-size:13px;color:#64748b;">Responda este e-mail para falar direto com o lead.</p>
         </td>
@@ -131,11 +137,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   const body = parseBody(req.body);
-  const nome = body.nome?.trim();
-  const empresa = body.empresa?.trim();
-  const telefone = body.telefone?.trim();
-  const email = body.email?.trim();
-  const pedidosMes = body.pedidosMes?.trim() || "Não informado";
+  const texto = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+  const linha = (v: unknown, max: number) => texto(v, max).replace(/\s+/g, " ");
+  const nome = linha(body.nome, 120);
+  const empresa = linha(body.empresa, 120);
+  const telefone = linha(body.telefone, 40);
+  const email = linha(body.email, 160);
+  const interesse = linha(body.interesse, 120) || "Não informado";
+  const mensagem = texto(body.mensagem, 2000) || "Não informado";
+  const pagina = linha(body.pagina, 200) || "Não informado";
 
   if (!nome || !empresa || !telefone || !email) {
     return res.status(400).json({
@@ -174,8 +184,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       from: "Softeum <noreply@softeum.com.br>",
       to: "comercial@softeum.com.br",
       replyTo: email,
-      subject: `Novo lead: ${nome} - ${empresa}`,
-      html: buildHtml({ nome, empresa, telefone, email, pedidosMes }, geo),
+      subject: `Novo lead: ${nome} - ${empresa} (${interesse})`,
+      html: buildHtml({ nome, empresa, telefone, email, interesse, mensagem, pagina }, geo),
     });
 
     if (error) {

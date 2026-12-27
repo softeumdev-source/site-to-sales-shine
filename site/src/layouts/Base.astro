@@ -1,0 +1,55 @@
+---
+import "@fontsource-variable/plus-jakarta-sans"; import "@/styles/site.css"; import "@/styles/produtos.css"; import "@/styles/modulos.css"; import "@/styles/casa.css";
+import { SOL as SOL0, FMOD, FAMILIAS, M, urlMod, icone, est, WA } from "@/data/site";
+import { SITE, SEO } from "@/data/seo.mjs";
+const { titulo: tit0, desc: desc0, ld = [], indexar = true } = Astro.props;
+const rota = Astro.url.pathname.replace(/\/?$/, "/"), [titulo, desc] = (SEO as any)[rota] ?? [tit0, desc0], oficial = SITE + rota;
+const org = { "@type": "Organization", "@id": SITE + "/#organizacao", name: "Softeum", url: SITE + "/", logo: SITE + "/logocerta.png", email: "comercial@softeum.com.br", contactPoint: { "@type": "ContactPoint", contactType: "sales", email: "comercial@softeum.com.br", telephone: "+55-47-99659-2551", areaServed: "BR", availableLanguage: "Portuguese" } };
+const dados = JSON.stringify({ "@context": "https://schema.org", "@graph": [org, { "@type": "WebSite", "@id": SITE + "/#site", url: SITE + "/", name: "Softeum", inLanguage: "pt-BR", publisher: { "@id": SITE + "/#organizacao" } }, { "@type": "WebPage", "@id": oficial, url: oficial, name: titulo, description: desc, inLanguage: "pt-BR", isPartOf: { "@id": SITE + "/#site" } }, ...ld] }).replaceAll("</", "<\\/");
+const aqui = Astro.url.pathname, noProd = /^\/(produtos|fiscal|flow|sgi|vendas|assinatura|modulos)\//.test(aqui);
+const nav = [["/#setores", "Setores"], ["/normas/", "Normas"], ["/contratacao/", "Contratação"], ["/contato/", "Contato"]];
+const cur = (u: string) => (aqui === u ? "page" : undefined);
+const seta = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.500 4.500 3.500 3.500 3.500-3.500"/></svg>';
+const SOL = [SOL0[1], SOL0[0], SOL0[4], SOL0[2], SOL0[3]]; // a suíte primeiro
+const sgi = FAMILIAS.map(([f, ks]) => [f, ks.map(k => ({ k, n: M[k].nome, u: urlMod(k) }))] as [string, any[]]);
+---
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>{titulo}</title><meta name="description" content={desc} />
+{indexar ? <Fragment><meta name="robots" content="index, follow, max-image-preview:large" /><link rel="canonical" href={oficial} /></Fragment> : <meta name="robots" content="noindex" />}
+<meta property="og:type" content="website" /><meta property="og:site_name" content="Softeum" /><meta property="og:locale" content="pt_BR" /><meta property="og:url" content={oficial} /><meta property="og:title" content={titulo} /><meta property="og:description" content={desc} /><meta property="og:image" content={SITE + "/img/og.jpg"} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#ffffff" /><link rel="icon" type="image/png" href="/img/icone.png" /><link rel="apple-touch-icon" href="/logocerta.png" />
+<script is:inline type="application/ld+json" set:html={dados} />
+<script is:inline>
+/* Google Ads e Analytics, os mesmos do site anterior. Só no endereço oficial, para testes não entrarem na conta. */
+if (/(^|\.)softeum\.com\.br$/.test(location.hostname)) {
+  window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+  gtag("js", new Date()); gtag("config", "AW-18102628959"); gtag("config", "G-PB31ZSS995");
+  var t = document.createElement("script"); t.async = true; t.src = "https://www.googletagmanager.com/gtag/js?id=AW-18102628959"; document.head.appendChild(t);
+}
+</script></head>
+<body class="sa" id="topo">
+  <a href="#conteudo" class="pular">Ir para o conteúdo</a>
+  <header class="barra"><div><a href="/" class="marca"><img src="/img/marca.webp" width="34" height="32" alt="" />Softeum</a>
+    <nav aria-label="Principal"><button type="button" id="bt-prod" aria-expanded="false" aria-controls="mega" class:list={[noProd && "on"]}>Produtos<Fragment set:html={seta} /></button>{nav.map(([u, t]) => <a href={u} aria-current={cur(u)}>{t}</a>)}</nav>
+    <div class="acoes"><a href={WA} target="_blank" rel="noopener" class="b claro so-pc">WhatsApp</a><a href={/^\/(privacy-policy|terms)\//.test(rota) ? "/contato/" : "#demo"} class="b preta">Agendar<span class="so-pc">&nbsp;demonstração</span></a>
+      <details class="cel"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg></summary><div><a href="/">Início</a>
+        <details open={noProd}><summary>Produtos<Fragment set:html={seta} /></summary><a href="/produtos/"><b>Ver todos</b></a>{([["Soluções", SOL], ...sgi.map(([f, l]) => ["SGI: " + f, l]), ["Módulos do Flow", FMOD]] as any[]).map(([t, l]) => <><p>{t}</p>{l.map((x: any) => <a href={x.u} aria-current={cur(x.u)}>{x.n}</a>)}</>)}</details>
+        {nav.map(([u, t]) => <a href={u}>{t}</a>)}<a href={WA} target="_blank" rel="noopener">WhatsApp</a></div></details></div>
+    <div id="mega" hidden>
+      <div class="m-sol"><p>Soluções</p>{SOL.map(x => <a href={x.u} aria-current={cur(x.u)} style={est(x.k)}><i set:html={icone(x.k)} /><span><b>{x.n}</b><small>{x.t}</small></span></a>)}<a href="/produtos/" class="todos">Ver todos os produtos</a></div>
+      <div class="m-mod">
+        {sgi.map(([f, l]) => <div><p>{f}</p>{l.map(x => <a href={x.u} aria-current={cur(x.u)} style={est(x.k)}><i set:html={icone(x.k)} />{x.n}</a>)}</div>)}<div><p>Módulos do Flow</p>{FMOD.map(x => <a href={x.u} aria-current={cur(x.u)} style={est(x.k)}><i set:html={icone(x.k)} />{x.n}</a>)}</div></div>
+    </div></div></header>
+  <main id="conteudo"><slot /></main>
+  <footer><div class="larg"><div class="rod"><div><a href="/" class="marca grande"><img src="/img/marca.webp" width="52" height="49" alt="" loading="lazy" />Softeum</a><p>A suíte de gestão integrada com 14 módulos, mais automação de pedidos, notas fiscais, CRM de vendas e assinatura eletrônica.</p></div>
+    <div><b>Soluções</b>{SOL.map(x => <a href={x.u}>{x.n}</a>)}<a href="/produtos/">Todos os produtos</a></div><div><b>Módulos do Flow</b>{FMOD.map(x => <a href={x.u}>{x.n}</a>)}<a href="/normas/">Normas atendidas</a><a href="/contratacao/">Contratação</a></div><div><b>Contato</b><a href={WA} target="_blank" rel="noopener">(47) 99659-2551</a><a href="mailto:comercial@softeum.com.br">comercial@softeum.com.br</a><a href="/contato/">Agendar demonstração</a><a href="https://pedidos.softeum.com.br">Entrar na plataforma</a><a href="/privacy-policy/">Privacidade</a><a href="/terms/">Termos de uso</a></div></div>
+    <div class="fim"><p>© 2026 Softeum. Telas e exemplos com dados fictícios. Outras marcas citadas pertencem aos seus donos. Os textos sobre normas são da Softeum e não substituem o documento oficial. A certificação é concedida por organismos independentes.</p><a href="#topo">Voltar ao topo <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg></span></a></div></div></footer>
+  <script>
+    const b = document.getElementById("bt-prod")!, m = document.getElementById("mega")!, cel = document.querySelector<HTMLDetailsElement>(".cel")!;
+    const abre = (on: boolean) => { m.hidden = !on; b.setAttribute("aria-expanded", String(on)); };
+    b.addEventListener("click", () => abre(m.hidden));
+    document.addEventListener("click", e => { const t = e.target as Element; if (!t.closest("#mega,#bt-prod") || t.closest("#mega a")) abre(false); if (!t.closest(".cel") || t.closest(".cel a")) cel.open = false; });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") { if (!m.hidden) { abre(false); b.focus(); } cel.open = false; } });
+    matchMedia("(max-width: 1023px)").addEventListener("change", () => abre(false));
+  </script>
+</body></html>

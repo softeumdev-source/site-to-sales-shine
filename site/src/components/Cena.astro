@@ -1,0 +1,26 @@
+---
+import { CENAS } from "@/data/cenas.mjs";
+const { k } = Astro.props;
+---
+<div class="cenabox">
+  <Fragment set:html={(CENAS as any)[k]} />
+  <p class="fict">Exemplo interativo com dados fictícios.</p>
+</div>
+<script>
+  const $$ = (s: string, r: ParentNode = document) => [...r.querySelectorAll<any>(s)];
+  $$(".cena[data-s]").forEach(c => {
+    const vai = (k: string) => { c.dataset.s = k; $$("[data-q]", c).forEach(e => { e.style.display = e.dataset.q.split(" ").includes(k) ? e.dataset.d || "" : "none"; }); $$(".esc [data-k]", c).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === k))); };
+    $$("[data-k]", c).forEach(b => { b.addEventListener("click", () => vai(b.dataset.k)); if (b.tagName === "g") b.addEventListener("keydown", (e: KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); vai(b.dataset.k); } }); });
+    vai(c.dataset.s);
+  });
+  $$("[data-faz=temp]").forEach(c => {
+    const o = (k: string) => c.querySelector("[data-o=" + k + "]"), r = c.querySelector("input");
+    const f = () => { const v = +r.value, y = 105 - (v - 75) * 13, ruim = v < 75; o("t").textContent = v + " °C"; o("linha").setAttribute("points", "0,66 70,58 140,70 210,60 280,72 350,62 430," + y); o("pt").setAttribute("cy", y); o("pt").setAttribute("fill", ruim ? "#C22D33" : "var(--forte)"); o("n").innerHTML = ruim ? "<b>Lote CHA2611-03 retido.</b> A não conformidade foi aberta e o responsável, avisado." : "Dentro do limite. Arraste para menos de 75 °C e veja o que acontece."; };
+    r.oninput = f; f();
+  });
+  $$("[data-faz=carbono]").forEach(c => {
+    const o = (k: string) => c.querySelector("[data-o=" + k + "]");
+    const f = () => { const s = $$("[data-red][aria-pressed=true]", c).reduce((a, b) => a + +b.dataset.red, 0), y = 92 + s, d = "M20 40C160 48 320 " + (60 + s * 0.55) + " 500 " + y; o("linha").setAttribute("d", d); o("area").setAttribute("d", d + "V230H20Z"); o("pt").setAttribute("cx", 500); o("pt").setAttribute("cy", y); o("n").textContent = y >= 176 ? "A trajetória alcança a meta. Cada iniciativa vira um projeto com custo e prazo." : s ? "Melhorou, mas ainda falta para a meta." : "Sem novas iniciativas, as emissões ficam acima da meta. Exemplo ilustrativo."; };
+    $$("[data-red]", c).forEach(b => (b.onclick = () => { b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); f(); })); f();
+  });
+</script>

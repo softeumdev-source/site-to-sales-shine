@@ -1,0 +1,9 @@
+---
+// Tudo o que o produto faz, por área: tela de um lado, funções explicadas do outro.
+const { itens } = Astro.props as any;
+const cx = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m8 12.500 2.800 2.800L16 9.500"/></svg>';
+---
+<div class="y-areas">{itens.map((a: any) => <article class:list={[a.im.length ? "" : "sem"]}>
+  {a.im.length > 0 && <div class="x-im">{a.im.map((m: any) => <figure><img src={m.src} width={m.w} height={m.h} alt={"Tela " + m.t + ", com dados fictícios"} loading="lazy" /><figcaption><b>{m.t}.</b> {m.d}</figcaption></figure>)}</div>}
+  <div class="y-tx"><header><h3>{a.t}</h3><p>{a.d}</p></header><ul>{a.l.map(([n, d]: string[]) => <li><Fragment set:html={cx} /><span><b>{n}</b>{d}</span></li>)}</ul></div>
+</article>)}</div>

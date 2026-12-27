@@ -1,0 +1,14 @@
+---
+import Base from "@/layouts/Base.astro"; import Final from "@/components/Final.astro";
+import { N, NK, GRUPOS, SOB, norma, totalReq, M, urlMod } from "@/data/site";
+const tipo = (k: string) => (["lei", "regulamento"].includes(norma(k).tipo) ? "Lei ou regulamento" : norma(k).tipo === "iso_sistema_gestao" ? "Certificável" : "Diretriz");
+const top = (k: string) => Object.entries(norma(k).cont as Record<string, number>).filter(([m]) => M[m]).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]);
+---
+<Base titulo="Normas atendidas | Softeum SGI" desc={NK.length + " normas e leis cadastradas no Softeum SGI, com os módulos que geram evidência para cada uma."}>
+  <section class="ceu abre int curta"><img class="nv a1" src="/img/ceu/n1.webp" alt="" width="1000" height="460" /><img class="nv a2" src="/img/ceu/n2.webp" alt="" width="1000" height="460" /><div class="larg centro"><h1>{NK.length} normas e leis dentro do sistema</h1><p class="sub">São {totalReq.toLocaleString("pt-BR")} requisitos cadastrados, cada um ligado ao registro que serve de prova.</p></div></section>
+  <section class="larg lista-prod">{GRUPOS.map(([g, ks]) => <div class="fam"><h2>{g}</h2><div class="nms">{ks.map(k => <article id={k}><small>{tipo(k)}, {norma(k).total} requisitos no sistema</small><h3>{N[k].n}</h3><b>{N[k].t}</b><p>{N[k].p}</p><p class="ml">{top(k).map(m => <a href={urlMod(m)}>{M[m].nome}</a>)}</p></article>)}</div></div>)}
+    <div class="fam" id="implantacao"><h2>Outras normas, incluídas na implantação</h2><p class="tx">Estas ainda não vêm prontas. Se a sua empresa segue uma delas, a Softeum cadastra os requisitos no sistema durante a implantação.</p>{SOB.map(([g, l]) => <Fragment><h3 class="sob-t">{g}</h3><div class="nms tres">{l.map(([n, t, p, ms]) => <article><h3>{n}</h3><b>{t}</b><p>{p}</p><p class="ml">{ms.map(m => <a href={urlMod(m)}>{M[m].nome}</a>)}</p></article>)}</div></Fragment>)}</div>
+    <div class="fam"><h2>Métodos que já fazem parte do sistema</h2><p class="tx">Desenho de processos em BPMN, Balanced Scorecard (BSC), 5W2H, 5 porquês, Ishikawa, 8D, PDCA, FMEA, CEP, MSA, APQP e PPAP.</p></div>
+    <div class="fam"><h2>Certificável ou diretriz?</h2><p class="tx">Certificável: a empresa pode receber um certificado de um organismo independente. Diretriz: orienta a prática, mas não gera certificado. Os requisitos foram resumidos pela Softeum e não substituem a norma oficial.</p></div></section>
+  <Final interesse="Softeum SGI completo" titulo="Agende uma demonstração do Softeum SGI" sub="Conte quais normas a sua empresa segue. A gente mostra como elas ficam no sistema." />
+</Base>

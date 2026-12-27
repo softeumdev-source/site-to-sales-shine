@@ -1,12 +1,85 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "cd site && npm ci && npm run build",
+  "outputDirectory": "site/dist",
   "redirects": [
-    { "source": "/sobre", "destination": "/", "permanent": true },
-    { "source": "/funcionalidades", "destination": "/", "permanent": true },
-    { "source": "/politica-de-cookies", "destination": "/", "permanent": true },
-    { "source": "/termos-e-condicoes", "destination": "/", "permanent": true }
+    {
+      "source": "/suporte",
+      "destination": "/contato/",
+      "permanent": true
+    },
+    {
+      "source": "/support",
+      "destination": "/contato/",
+      "permanent": true
+    },
+    {
+      "source": "/sobre",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/funcionalidades",
+      "destination": "/produtos/",
+      "permanent": true
+    },
+    {
+      "source": "/politica-de-cookies",
+      "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/politica-de-privacidade",
+      "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/termos-e-condicoes",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/termos-de-uso",
+      "destination": "/terms",
+      "permanent": true
+    }
   ],
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+  "headers": [
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    }
   ]
 }

@@ -1,0 +1,68 @@
+// Textos próprios da Softeum sobre cada norma. Os requisitos vêm de normas.json (extraído do sistema).
+export const GRUPOS = [
+  ["Qualidade", ["iso-9001", "iso-9000", "iso-10002", "iso-10005", "iso-10012", "iso-22000"]],
+  ["Documentos, pessoas e auditoria", ["iso-15489-1", "iso-10013", "iso-10015", "iso-19011"]],
+  ["Segurança, meio ambiente e energia", ["iso-45001", "nr-1", "iso-14001", "iso-14064-1", "iso-14064-2", "iso-50001", "abnt-pr-2030", "iso-26000"]],
+  ["Riscos, integridade e privacidade", ["iso-31000", "iso-37001", "iso-37301", "decreto-11129", "iso-22301", "lgpd"]],
+  ["Tecnologia, ativos e projetos", ["iso-27001", "nist-csf", "dora", "iso-20000-1", "iso-42001", "iso-23894", "eu-ai-act", "iso-55001", "iso-21502", "iso-21505"]],
+];
+export const N = {
+"iso-9001": { v: ["iso-9001:2026", "iso-9001:2015"], n: "ISO 9001", t: "Gestão da qualidade", p: "Pede que a empresa conheça seu contexto, controle seus processos, meça a satisfação do cliente e corrija a causa dos problemas.", q: "Empresas de qualquer porte que precisam provar a clientes que entregam com padrão." },
+"iso-22000": { v: ["iso-22000:2018"], n: "ISO 22000", t: "Segurança de alimentos", p: "Une o sistema de gestão ao APPCC: perigos analisados, pontos críticos monitorados, rastreabilidade e recolhimento preparados.", q: "Indústrias de alimentos, embalagens, ingredientes, transporte e armazenagem." },
+"iso-9000": { v: ["iso-9000:2026", "iso-9000:2015"], n: "ISO 9000", t: "Fundamentos e vocabulário da qualidade", p: "Explica os princípios e os termos usados na família ISO 9000. É a base de linguagem das demais normas.", q: "Equipes que estão montando ou revendo o sistema de gestão." },
+"iso-10002": { v: ["iso-10002:2018"], n: "ISO 10002", t: "Tratamento de reclamações", p: "Orienta como receber, acompanhar, responder e analisar reclamações, com acesso fácil e tratamento justo.", q: "Empresas com atendimento ao consumidor ou a clientes B2B." },
+"iso-10005": { v: ["iso-10005:2007"], n: "ISO 10005", t: "Planos da qualidade", p: "Mostra como escrever um plano que diga o que será feito, por quem e com qual controle em um produto, contrato ou projeto.", q: "Quem fornece sob contrato ou desenvolve produtos por encomenda." },
+"iso-10012": { v: ["iso-10012:2003"], n: "ISO 10012", t: "Gestão da medição", p: "Trata dos instrumentos e processos de medição, para que o resultado seja confiável e a falha de um instrumento seja investigada.", q: "Laboratórios e indústrias que decidem com base em medições." },
+"iso-15489-1": { v: ["iso-15489-1:2018"], n: "ISO 15489-1", t: "Gestão de documentos de arquivo", p: "Define o que torna um registro confiável e como ele deve ser capturado, classificado, guardado e eliminado.", q: "Organizações com obrigação de guardar e comprovar registros." },
+"iso-10013": { v: ["iso-10013:2021"], n: "ISO 10013", t: "Informação documentada", p: "Orienta a estrutura dos documentos do sistema de gestão, do manual à instrução de trabalho.", q: "Quem vai criar ou enxugar a documentação da qualidade." },
+"iso-10015": { v: ["iso-10015:2020"], n: "ISO 10015", t: "Competência e desenvolvimento de pessoas", p: "Liga treinamento a resultado: identificar a necessidade, planejar, executar e avaliar se funcionou.", q: "Áreas de RH, treinamento e qualidade." },
+"iso-19011": { v: ["iso-19011:2026", "iso-19011:2018"], n: "ISO 19011", t: "Auditoria de sistemas de gestão", p: "Reúne os princípios, a gestão do programa, a condução da auditoria e a competência dos auditores.", q: "Quem faz auditoria interna ou audita fornecedores." },
+"iso-45001": { v: ["iso-45001:2024", "iso-45001:2026-dis"], n: "ISO 45001", t: "Saúde e segurança no trabalho", p: "Pede que perigos sejam identificados com a participação dos trabalhadores e que os riscos sejam eliminados ou reduzidos.", q: "Empresas com operação, obra, manutenção ou qualquer atividade de risco." },
+"iso-14001": { v: ["iso-14001:2026", "iso-14001:2015"], n: "ISO 14001", t: "Gestão ambiental", p: "Trata de aspectos e impactos ambientais, requisitos legais, ciclo de vida e resposta a emergências.", q: "Quem tem licença ambiental, gera resíduos ou atende clientes que exigem a norma." },
+"iso-14064-1": { v: ["iso-14064-1:2018"], n: "ISO 14064-1", t: "Inventário de gases de efeito estufa", p: "Define como delimitar, calcular e relatar as emissões da organização, com a incerteza declarada.", q: "Empresas que publicam inventário ou respondem a clientes sobre carbono." },
+"iso-50001": { v: ["iso-50001:2018"], n: "ISO 50001", t: "Gestão de energia", p: "Pede revisão energética, linha de base, indicadores e melhoria contínua do desempenho energético.", q: "Operações em que a energia pesa no custo." },
+"abnt-pr-2030": { v: ["abnt-pr-2030:2024"], n: "ABNT PR 2030", t: "ESG no Brasil", p: "Prática recomendada brasileira que organiza temas, critérios, maturidade e materialidade ESG.", q: "Empresas que querem começar ou organizar a agenda ESG." },
+"iso-31000": { v: ["iso-31000:2018"], n: "ISO 31000", t: "Gestão de riscos", p: "Traz princípios, estrutura e processo para identificar, avaliar, tratar e acompanhar riscos de qualquer tipo.", q: "Toda empresa que quer um método único de risco." },
+"iso-37001": { v: ["iso-37001:2016"], n: "ISO 37001", t: "Gestão antissuborno", p: "Pede avaliação de risco de suborno, due diligence, controles financeiros, canal de relato e investigação.", q: "Quem vende ao setor público ou depende de intermediários." },
+"iso-37301": { v: ["iso-37301:2021"], n: "ISO 37301", t: "Gestão de compliance", p: "Organiza as obrigações da empresa, a função de compliance, a cultura e o tratamento de descumprimentos.", q: "Empresas reguladas ou com programa de integridade." },
+"iso-22301": { v: ["iso-22301:2019"], n: "ISO 22301", t: "Continuidade de negócios", p: "Pede análise de impacto, estratégias, planos e exercícios para manter o essencial durante uma interrupção.", q: "Operações que não podem parar ou que têm contratos com prazo crítico." },
+"lgpd": { v: ["lgpd:2018"], n: "LGPD", t: "Lei Geral de Proteção de Dados", p: "Lei brasileira que define bases legais, direitos dos titulares, segurança e resposta a incidentes com dados pessoais.", q: "Toda empresa que trata dados de clientes, funcionários ou fornecedores." },
+"iso-27001": { v: ["iso-27001:2022"], n: "ISO/IEC 27001", t: "Segurança da informação", p: "Pede avaliação de riscos, controles justificados na Declaração de Aplicabilidade e resposta a incidentes.", q: "Empresas de tecnologia e fornecedores que guardam dados de clientes." },
+"iso-20000-1": { v: ["iso-20000-1:2018"], n: "ISO/IEC 20000-1", t: "Gestão de serviços de TI", p: "Cobre o ciclo do serviço: catálogo, níveis de serviço, incidentes, problemas, mudanças e capacidade.", q: "Áreas de TI e prestadores de serviço de tecnologia." },
+"iso-42001": { v: ["iso-42001:2023"], n: "ISO/IEC 42001", t: "Gestão de inteligência artificial", p: "Pede política de IA, avaliação de risco e de impacto, controle do ciclo de vida e acompanhamento dos sistemas.", q: "Quem desenvolve ou usa IA em decisões importantes." },
+"iso-55001": { v: ["iso-55001:2024"], n: "ISO 55001", t: "Gestão de ativos", p: "Liga os ativos aos objetivos da empresa: plano estratégico, decisão, dados e risco ao longo da vida útil.", q: "Indústrias, utilidades e operações com muitos equipamentos." },
+"iso-21502": { v: ["iso-21502:2020"], n: "ISO 21502", t: "Gestão de projetos", p: "Orienta as práticas do projeto, do caso de negócio ao encerramento e aos benefícios.", q: "Empresas com escritório de projetos ou muitas iniciativas simultâneas." },
+"iso-26000": { v: ["iso-26000:2010"], n: "ISO 26000", t: "Responsabilidade social", p: "Orienta como a empresa considera pessoas, comunidade, meio ambiente e ética nas decisões do dia a dia.", q: "" },
+"nr-1": { v: ["nr-1:2024"], n: "NR-1", t: "Gerenciamento de riscos ocupacionais", p: "Norma brasileira que pede o inventário de riscos e o plano de ação do PGR, incluindo os fatores psicossociais.", q: "" },
+"iso-14064-2": { v: ["iso-14064-2:2019"], n: "ISO 14064-2", t: "Projetos de redução de emissões", p: "Orienta como planejar, medir e relatar um projeto que reduz ou remove gases de efeito estufa.", q: "" },
+"decreto-11129": { v: ["decreto-11129:2022"], n: "Decreto 11.129", t: "Programa de integridade", p: "Regulamenta a Lei Anticorrupção e lista o que é avaliado no programa de integridade de uma empresa.", q: "" },
+"nist-csf": { v: ["nist-csf:2024"], n: "NIST CSF 2.0", t: "Segurança cibernética", p: "Organiza a segurança em governar, identificar, proteger, detectar, responder e recuperar.", q: "" },
+"dora": { v: ["dora:2022"], n: "DORA", t: "Resiliência digital no setor financeiro", p: "Regulamento europeu sobre riscos de tecnologia, incidentes, testes e fornecedores de instituições financeiras.", q: "" },
+"iso-23894": { v: ["iso-23894:2023"], n: "ISO/IEC 23894", t: "Riscos de inteligência artificial", p: "Aplica a gestão de riscos aos sistemas de IA, do projeto ao uso.", q: "" },
+"eu-ai-act": { v: ["eu-ai-act:2024"], n: "AI Act", t: "Lei europeia de inteligência artificial", p: "Classifica os sistemas de IA por nível de risco e define os deveres de quem fornece e de quem usa.", q: "" },
+"iso-21505": { v: ["iso-21505:2017"], n: "ISO 21505", t: "Governança de projetos", p: "Orienta como a direção decide, acompanha e presta contas sobre projetos, programas e portfólios.", q: "" },
+};
+// Ainda sem requisitos no sistema: são cadastradas na implantação de quem contratar. [sigla, tema, resumo, módulos que ajudam]
+export const SOB = [
+["Indústria e saúde", [
+["IATF 16949", "Indústria automotiva", "Soma à ISO 9001 as exigências das montadoras, como APQP, PPAP, FMEA, CEP e MSA.", ["eqm", "audit"]],
+["AS9100", "Aeroespacial e defesa", "Acrescenta à ISO 9001 requisitos de segurança do produto, configuração e risco operacional.", ["eqm", "grc"]],
+["ISO 13485", "Dispositivos médicos", "Sistema da qualidade de quem projeta, fabrica ou distribui dispositivos médicos.", ["eqm", "ecm"]],
+["ISO 14971", "Riscos de dispositivos médicos", "Processo de risco do produto, do projeto ao acompanhamento depois da venda.", ["eqm", "grc"]],
+["FDA 21 CFR Part 11", "Registros e assinaturas eletrônicas", "Regra dos Estados Unidos para registros e assinaturas eletrônicas em empresas reguladas pela FDA.", ["ecm"]],
+["FDA 21 CFR Part 820", "Qualidade de dispositivos médicos", "Regra dos Estados Unidos para o sistema da qualidade de fabricantes de dispositivos médicos.", ["eqm", "ecm"]],
+["FSSC 22000", "Segurança de alimentos", "Esquema de certificação que parte da ISO 22000 e inclui programas de pré-requisitos.", ["eqm", "audit"]]]],
+["Laboratórios", [
+["ISO/IEC 17025", "Ensaio e calibração", "Competência técnica, imparcialidade e resultados confiáveis em laboratórios.", ["eqm", "eam"]],
+["ISO 15189", "Laboratórios clínicos", "Qualidade e competência de laboratórios de exames médicos.", ["eqm", "lms"]]]],
+["Governança e privacidade", [
+["GDPR", "Proteção de dados na Europa", "Regulamento europeu para quem trata dados de pessoas que estão na União Europeia.", ["grc"]],
+["SOX", "Controles sobre relatórios financeiros", "Lei dos Estados Unidos para empresas com ações negociadas no país.", ["grc", "audit"]],
+["COSO", "Controles internos e riscos", "Modelo para montar e avaliar controles internos e a gestão de riscos.", ["grc", "audit"]],
+["COBIT", "Governança de TI", "Modelo que liga as decisões de tecnologia aos objetivos da empresa.", ["itsm", "grc"]]]],
+["Métodos de gestão", [
+["ITIL", "Serviços de TI", "Boas práticas para incidentes, problemas, mudanças e níveis de serviço.", ["itsm"]],
+["PMBOK", "Projetos", "Guia de práticas de gerenciamento de projetos.", ["ppm"]],
+["BPM CBOK", "Processos", "Guia de práticas de gerenciamento de processos de negócio.", ["bpm"]],
+["Six Sigma", "Melhoria e redução de variação", "Método que usa dados para reduzir defeitos e variação no processo.", ["eqm"]]]],
+];
